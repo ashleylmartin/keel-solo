@@ -1,6 +1,6 @@
 {
   "projectName": "reading-log",
-  "configVersion": "1.0.0",
+  "configVersion": "1.0.1",
   "memoryMode": "tracked",
   "memoryFile": ".agents/context/memory.md",
   "memoryReadme": ".agents/context/README.md",

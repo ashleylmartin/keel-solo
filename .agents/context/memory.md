@@ -4,7 +4,7 @@
 > NOT belong here. Memory stores ephemeral state only.
 
 ## Session State
-- 2026-12-31 (`main`): built clean public Keel Solo v1.0.0 with 11 self-contained skills, zero-dep CLI, Cozy Sunset Harbor banner, and `examples/reading-log/` blueprint.
+- 2026-12-31 (`main`): bumped Keel Solo to v1.0.1 with 8-bit lighthouse `assets/icon.png` (512x512 RGBA) and `.antigravity-plugin/plugin.json` (`logo` + 3 `suggestedPrompts`); synced manifests, drift check & test 10.
 
 ## Gotchas
 - Run `npm run sync` after editing `scripts/keel.mjs` or `package.json` version so all manifests, configs, and 3 mirrors match.

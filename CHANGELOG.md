@@ -1,5 +1,11 @@
 # Keel Solo
 
+## 1.0.1
+
+### Patch Changes
+
+- Add custom 8-bit lighthouse plugin icon (`assets/icon.png`, `512×512` transparent RGBA PNG) and `.antigravity-plugin/plugin.json` manifest with `logo` and 3 clickable `suggestedPrompts` (while keeping root `plugin.json` strictly Agent Plugins `1.0.0` compliant).
+
 ## 1.0.0
 
 ### Major Changes

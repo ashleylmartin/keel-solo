@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "keel-solo",
   "displayName": "Keel Solo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Personal & indie edition of Keel — universal AI agent plugin and offline CLI to stop project drift across web/PWA, database, and AI apps.",
   "author": {
     "name": "Ashley Martin"

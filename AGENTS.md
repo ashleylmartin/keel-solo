@@ -16,7 +16,7 @@ This repo is **Keel Solo** — the public, personal/indie edition of Keel: a uni
 
 ## Commands
 
-- `npm run sync` — sync `package.json`'s version across `plugin.json`, `.claude-plugin/plugin.json`, `KIT_VERSION`, `.agents/context/config.json`, `examples/reading-log/.agents/context/config.json`, and byte-identical mirrors of `scripts/keel.mjs` (`skills/setup/scripts/keel.mjs`, `skills/doctor/scripts/keel.mjs`, `.agents/context/keel.mjs`).
+- `npm run sync` — sync `package.json`'s version across `plugin.json`, `.antigravity-plugin/plugin.json`, `.claude-plugin/plugin.json`, `KIT_VERSION`, `.agents/context/config.json`, `examples/reading-log/.agents/context/config.json`, and byte-identical mirrors of `scripts/keel.mjs` (`skills/setup/scripts/keel.mjs`, `skills/doctor/scripts/keel.mjs`, `.agents/context/keel.mjs`).
 - `npm run check-plugin-version` — verify all versions and mirrors agree without modifying files.
 - `npm test` — run the zero-dependency `node:test` suite (`test/*.test.mjs`).
 - `npm run check` — full gate (`check-plugin-version`, `test`, `keel.mjs check`, `keel.mjs doctor --ci`).

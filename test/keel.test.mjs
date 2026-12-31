@@ -455,8 +455,21 @@ test("10. packaging conformance: Agent Plugins 1.0.0, 11 self-contained skills, 
   assert.equal(KIT_VERSION, pkg.version);
 
   const rootEntries = readdirSync(REPO_ROOT);
-  const pluginDirs = rootEntries.filter((e) => e.endsWith("-plugin"));
-  assert.deepEqual(pluginDirs, [".claude-plugin"]);
+  const pluginDirs = rootEntries.filter((e) => e.endsWith("-plugin")).sort();
+  assert.deepEqual(pluginDirs, [".antigravity-plugin", ".claude-plugin"]);
+
+  const agyPlugin = JSON.parse(readFileSync(join(REPO_ROOT, ".antigravity-plugin", "plugin.json"), "utf8"));
+  assert.equal(agyPlugin.name, "keel-solo");
+  assert.equal(agyPlugin.displayName, "Keel Solo");
+  assert.equal(agyPlugin.version, pkg.version);
+  assert.equal(agyPlugin.logo, "assets/icon.png");
+  assert.ok(
+    Array.isArray(agyPlugin.suggestedPrompts) &&
+      agyPlugin.suggestedPrompts.length >= 1 &&
+      agyPlugin.suggestedPrompts.length <= 3 &&
+      agyPlugin.suggestedPrompts.every((p) => typeof p === "string" && p.trim().length > 0),
+    ".antigravity-plugin/plugin.json suggestedPrompts must contain 1-3 non-empty strings",
+  );
 
   const skillsDir = join(REPO_ROOT, "skills");
   const skillNames = readdirSync(skillsDir, { withFileTypes: true })
@@ -478,6 +491,15 @@ test("10. packaging conformance: Agent Plugins 1.0.0, 11 self-contained skills, 
     assert.match(fmMatch[1], new RegExp(`^name:\\s*${skill}\\s*$`, "m"));
     assert.doesNotMatch(skillMd, /\]\(\.\.\//, `Cross-skill relative link found in skills/${skill}/SKILL.md`);
   }
+
+  const iconPath = join(REPO_ROOT, "assets", "icon.png");
+  assert.ok(existsSync(iconPath), "assets/icon.png must exist");
+  const iconBuf = readFileSync(iconPath);
+  assert.deepEqual([...iconBuf.subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], "assets/icon.png must be a valid PNG");
+  const iconW = iconBuf.readUInt32BE(16);
+  const iconH = iconBuf.readUInt32BE(20);
+  assert.equal(iconW, iconH, `assets/icon.png must be square (got ${iconW}x${iconH})`);
+  assert.ok(iconW >= 128, `assets/icon.png must be >= 128x128 (got ${iconW}x${iconH})`);
 
   const bannerPath = join(REPO_ROOT, "assets", "keel-solo-banner.jpg");
   assert.ok(existsSync(bannerPath) && statSync(bannerPath).size > 10_000);

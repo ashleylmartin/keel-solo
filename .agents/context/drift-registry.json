@@ -31,6 +31,10 @@
           "pattern": "\"version\"\\s*:\\s*\"([^\"]+)\""
         },
         {
+          "path": ".antigravity-plugin/plugin.json",
+          "pattern": "\"version\"\\s*:\\s*\"([^\"]+)\""
+        },
+        {
           "path": ".claude-plugin/plugin.json",
           "pattern": "\"version\"\\s*:\\s*\"([^\"]+)\""
         },

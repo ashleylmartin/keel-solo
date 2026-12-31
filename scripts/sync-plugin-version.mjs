@@ -25,6 +25,7 @@ const { version } = JSON.parse(
 
 const manifestPaths = [
   join(repo, "plugin.json"),
+  join(repo, ".antigravity-plugin", "plugin.json"),
   join(repo, ".claude-plugin", "plugin.json"),
 ];
 

@@ -31,7 +31,7 @@ import { hostname } from "node:os";
 import { dirname, join, posix, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-export const KIT_VERSION = "1.0.0";
+export const KIT_VERSION = "1.0.1";
 
 const CONTEXT_DIR = ".agents/context";
 const CONFIG_REL = ".agents/context/config.json";
