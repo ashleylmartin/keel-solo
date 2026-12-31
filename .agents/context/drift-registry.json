@@ -1,0 +1,69 @@
+{
+  "ignore": ["node_modules/**", "examples/**"],
+  "bannedSynonyms": [],
+  "codeReferences": [
+    {
+      "term": "KIT_VERSION",
+      "symbol": "KIT_VERSION",
+      "sourceDoc": "ARCHITECTURE.md"
+    },
+    {
+      "term": "seamBoundaries",
+      "symbol": "seamBoundaries",
+      "sourceDoc": "ARCHITECTURE.md"
+    },
+    {
+      "term": "forbiddenPatterns",
+      "symbol": "forbiddenPatterns",
+      "sourceDoc": "ARCHITECTURE.md"
+    }
+  ],
+  "valueAgreement": [
+    {
+      "name": "keel-solo-version",
+      "files": [
+        {
+          "path": "package.json",
+          "pattern": "\"version\"\\s*:\\s*\"([^\"]+)\""
+        },
+        {
+          "path": "plugin.json",
+          "pattern": "\"version\"\\s*:\\s*\"([^\"]+)\""
+        },
+        {
+          "path": ".claude-plugin/plugin.json",
+          "pattern": "\"version\"\\s*:\\s*\"([^\"]+)\""
+        },
+        {
+          "path": "scripts/keel.mjs",
+          "pattern": "export const KIT_VERSION = \"([^\"]+)\";"
+        }
+      ]
+    }
+  ],
+  "seamBoundaries": [
+    {
+      "name": "cli-zero-external-deps",
+      "from": ["scripts/keel.mjs"],
+      "forbid": ["lodash", "chalk", "commander", "yargs", "zod", "glob", "fs-extra", "picocolors", "minimatch", "js-yaml", "axios", "dotenv"],
+      "allow": [],
+      "reason": "scripts/keel.mjs must stay zero-dependency using built-in node:* modules only."
+    }
+  ],
+  "forbiddenPatterns": [
+    {
+      "name": "no-cross-skill-relative-paths",
+      "files": ["skills/**/*.md"],
+      "exclude": [],
+      "pattern": "\\]\\(\\.\\./",
+      "reason": "Keep every skill 100% self-contained with zero cross-skill ../ relative markdown links."
+    },
+    {
+      "name": "no-hardcoded-api-keys",
+      "files": ["**/*.md", "**/*.mjs", "**/*.js", "**/*.ts", "**/*.tsx", "**/*.json"],
+      "exclude": ["package-lock.json"],
+      "pattern": "(?:AIzaSy|sk-proj-|sk-ant-)[A-Za-z0-9_-]{20,}",
+      "reason": "Never commit real API keys into a public repository."
+    }
+  ]
+}

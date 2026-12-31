@@ -1,0 +1,52 @@
+{
+  "projectName": "reading-log",
+  "configVersion": "1.0.0",
+  "memoryMode": "tracked",
+  "memoryFile": ".agents/context/memory.md",
+  "memoryReadme": ".agents/context/README.md",
+  "budgetLines": 80,
+  "ownershipDoc": "docs/KNOWLEDGE_MAP.md",
+  "canonicalDocs": [
+    {
+      "path": "AGENTS.md",
+      "owns": "commands, conventions, standing discipline"
+    },
+    {
+      "path": "CONTEXT.md",
+      "owns": "domain vocabulary, glossary, ADR-lite decisions",
+      "kind": "vocabulary"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "owns": "module seams, contracts, dependency direction",
+      "kind": "architecture"
+    },
+    {
+      "path": "DESIGN.md",
+      "owns": "aesthetic thesis, semantic token rules, primitives, anti-patterns",
+      "kind": "design"
+    },
+    {
+      "path": "docs/KNOWLEDGE_MAP.md",
+      "owns": "doc ownership routing"
+    }
+  ],
+  "planSources": [],
+  "qualityGate": [
+    "npm test",
+    "node .agents/context/keel.mjs check",
+    "node .agents/context/keel.mjs doctor --ci"
+  ],
+  "driftRegistry": ".agents/context/drift-registry.json",
+  "patternPromotionTarget": "AGENTS.md",
+  "neverStage": [
+    ".env",
+    ".env.local",
+    ".npmrc",
+    ".next/",
+    "node_modules/",
+    "*.tsbuildinfo"
+  ],
+  "releaseNotesFile": null,
+  "commitFooter": null
+}

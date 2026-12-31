@@ -1,0 +1,61 @@
+{
+  "ignore": ["node_modules/**", ".next/**"],
+  "bannedSynonyms": [
+    {
+      "term": "Book",
+      "avoid": ["Item"],
+      "sourceDoc": "CONTEXT.md"
+    },
+    {
+      "term": "Highlight",
+      "avoid": ["Quote"],
+      "sourceDoc": "CONTEXT.md"
+    },
+    {
+      "term": "ReadingNote",
+      "avoid": ["Memo"],
+      "sourceDoc": "CONTEXT.md"
+    }
+  ],
+  "codeReferences": [],
+  "valueAgreement": [],
+  "seamBoundaries": [
+    {
+      "name": "ui-no-direct-data",
+      "from": ["src/components/**", "src/ui/**"],
+      "forbid": ["src/data", "src/db", "src/server", "@supabase/supabase-js", "firebase/firestore", "@neondatabase/serverless", "pg", "drizzle-orm", "@prisma/client", "better-sqlite3"],
+      "allow": [],
+      "reason": "Route UI data access through src/services/ or src/server/ instead of importing databases or data SDKs directly."
+    },
+    {
+      "name": "ui-no-direct-ai",
+      "from": ["src/components/**", "src/ui/**"],
+      "forbid": ["src/ai", "@google/genai", "openai", "@anthropic-ai/sdk", "ai"],
+      "allow": [],
+      "reason": "Route AI/LLM calls through src/server/ or API routes calling src/ai/ so keys stay server-only and retries/token limits stay centralized."
+    }
+  ],
+  "forbiddenPatterns": [
+    {
+      "name": "no-public-secret-env",
+      "files": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.js", "src/**/*.jsx", ".env.example"],
+      "exclude": [],
+      "pattern": "(?:NEXT_PUBLIC|VITE)_[A-Z0-9_]*(?:SECRET|TOKEN|PASSWORD|PRIVATE_KEY|DATABASE_URL|API_KEY|GEMINI|OPENAI|ANTHROPIC|SUPABASE_SERVICE|FIREBASE_PRIVATE)",
+      "reason": "Keep database, auth, and AI API keys server-only — browser bundles are public."
+    },
+    {
+      "name": "no-raw-hex-in-ui",
+      "files": ["src/**/*.tsx", "src/**/*.jsx", "src/**/*.css"],
+      "exclude": ["src/styles/tokens.css"],
+      "pattern": "#[0-9a-fA-F]{3,8}\\b",
+      "reason": "Use semantic tokens from src/styles/tokens.css instead of raw hex colors."
+    },
+    {
+      "name": "no-100vh-mobile-clipping",
+      "files": ["src/**/*.css", "src/**/*.tsx", "src/**/*.jsx"],
+      "exclude": [],
+      "pattern": "\\b100vh\\b",
+      "reason": "Use 100dvh instead of 100vh so mobile Safari/Chrome address bars do not clip layouts."
+    }
+  ]
+}

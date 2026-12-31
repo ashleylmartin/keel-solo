@@ -1,0 +1,20 @@
+{
+  "name": "keel-solo",
+  "version": "1.0.0",
+  "description": "Personal & indie edition of Keel — universal AI agent plugin and offline CLI to stop project drift across web/PWA, database, and AI apps.",
+  "author": {
+    "name": "Ashley Martin"
+  },
+  "repository": "https://github.com/ashleylmartin/keel-solo",
+  "license": "MIT",
+  "keywords": [
+    "ai-agents",
+    "agents-md",
+    "session-continuity",
+    "indie-dev",
+    "domain-vocabulary",
+    "architecture-seams",
+    "design-systems",
+    "drift-guard"
+  ]
+}
